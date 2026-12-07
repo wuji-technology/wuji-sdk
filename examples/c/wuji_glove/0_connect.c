@@ -154,8 +154,8 @@ int main(int argc, char **argv) {
     }
     printf("Connected: %s\n", serial_number);
     char firmware[128];
-    if (wuji_glove_get_version(device, firmware, sizeof(firmware), NULL) != WUJI_STATUS_OK) {
-        report_sdk_error("wuji_glove_get_version"); result = 1; goto cleanup;
+    if (wuji_glove_get_firmware_version(device, firmware, sizeof(firmware), NULL) != WUJI_STATUS_OK) {
+        report_sdk_error("wuji_glove_get_firmware_version"); result = 1; goto cleanup;
     }
     printf("Firmware version: %s\n", firmware);
     WujiHwVersion hardware;
@@ -165,8 +165,8 @@ int main(int argc, char **argv) {
     printf("Hardware version: %u.%u.%u\n", hardware.major, hardware.minor, hardware.patch);
     wuji_hw_version_free(&hardware);
     char side[16];
-    if (wuji_glove_get_hand_side(device, side, sizeof(side), NULL) != WUJI_STATUS_OK) {
-        report_sdk_error("wuji_glove_get_hand_side"); result = 1; goto cleanup;
+    if (wuji_glove_get_handedness(device, side, sizeof(side), NULL) != WUJI_STATUS_OK) {
+        report_sdk_error("wuji_glove_get_handedness"); result = 1; goto cleanup;
     }
     printf("Handedness: %s\n", side);
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Purpose:
-    Replay the recorded thumb-opposition trajectory in position mode.
+    Replay a thumb-opposition trajectory generated from the hand model in position mode.
 Prerequisites:
     Install wuji-sdk and use firmware 3.0.0 or later. All 20 joints must be
     online. Keep the hand clear of people and objects. Keep the data directory beside this source file.
@@ -9,11 +9,12 @@ Usage:
     python opposition.py
     python opposition.py --sn DEVICE_SN
 Expected Behavior:
-    The SDK may report a thumb abduction stall warning during this motion.
     Select the replay by device handedness. Disable, select position mode,
-    set the command cutoff to 40 Hz, and enable. Ramp to the first recorded pose in 1 second, then publish
-    every recorded pose once at 1 kHz. Disable and disconnect on completion,
-    error, or Ctrl-C. Exit 0 on completion or Ctrl-C, 1 on execution or
+    set the command cutoff to 40 Hz, and enable. Ramp to the open pose in
+    1 second, then publish the trajectory at 1 kHz. The thumb meets the
+    index, middle, ring, and little fingers in order. The hand opens after
+    each contact. Disable and disconnect on completion, error, or Ctrl-C.
+    Exit 0 on completion or Ctrl-C, 1 on execution or
     cleanup failure, and 2 on invalid arguments.
 """
 

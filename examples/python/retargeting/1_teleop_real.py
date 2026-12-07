@@ -241,8 +241,8 @@ def main():
         is_hand2 = isinstance(hand, WujiHand2)
         operation = "read handedness"
         side = hand.handedness().get() if is_hand2 else hand.handedness_name().lower()
-        operation = "read hand side"
-        if side not in ("left", "right") or glove.hand_side().get() != side:
+        operation = "read glove handedness"
+        if side not in ("left", "right") or glove.handedness().get() != side:
             raise RuntimeError("hand and glove must have matching handedness")
         handedness = Handedness.Left if side == "left" else Handedness.Right
         # Disable joints before switching the Wuji Hand 2 control mode.
