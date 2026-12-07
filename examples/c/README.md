@@ -6,7 +6,7 @@ See the [SDK documentation](https://docs.wuji.tech/docs/en/wuji-sdk/latest) for 
 
 ## Download
 
-Download the C SDK archive for your platform from [Releases](https://github.com/wuji-technology/wuji-sdk/releases) and extract it. Download or clone the [repository](https://github.com/wuji-technology/wuji-sdk) for the example source files. Use the source tag that matches your SDK release.
+The example source files are included in this package. Find `VERSION` in the package name `wuji-sdk-examples-<VERSION>.zip` or its extracted root directory. From the [Wuji SDK Releases](https://github.com/wuji-technology/wuji-sdk/releases), select the release tagged `v<VERSION>` and download the C SDK archive for your platform from that release.
 
 Linux, macOS, and Android archives use the name `wuji-sdk-c-<VERSION>-<TARGET>.tar.gz`. Windows uses `wuji-sdk-c-<VERSION>-x86_64-windows-gnullvm.zip`. Each archive includes `include/wuji_sdk.h` and the library for its target. The Windows archive also contains runtime DLLs in `bin/` and dependency licenses in `licenses/`.
 
@@ -26,7 +26,7 @@ Wuji Hand requires the Linux or macOS SDK package. Its functions return `WUJI_ST
 
 ## Build with CMake
 
-Install CMake 3.16 or later and a C11 compiler. Run the commands from the repository root, which contains `examples/`. Replace `path/to/extracted-sdk` with the SDK directory you extracted.
+Install CMake 3.16 or later and a C11 compiler. Run the commands from the extracted package root, `wuji-sdk-examples-<VERSION>/`, which contains `examples/` and `LICENSE`. Replace `path/to/extracted-sdk` with the SDK directory you extracted.
 
 ### Linux and macOS
 
@@ -126,7 +126,7 @@ The C SDK uses callback subscriptions. It has no async/await equivalent of the P
 | [`3_hand_info.c`](wuji_hand_2/3_hand_info.c) | Read identity, effort limits, and diagnostics with fault descriptions. | One Wuji Hand 2. |
 | [`4_set_stream_rate.c`](wuji_hand_2/4_set_stream_rate.c) | Set the joint-state stream rate and restore its default. | One Wuji Hand 2. |
 | [`5_export_flash_logs.c`](wuji_hand_2/5_export_flash_logs.c) | Export device log history to JSONL. | One Wuji Hand 2. |
-| [`6_opposition/opposition.c`](wuji_hand_2/6_opposition/opposition.c) | Replay the recorded thumb-opposition trajectory in position mode. | Firmware 3.0.0 or later and bundled replay data. |
+| [`6_opposition/opposition.c`](wuji_hand_2/6_opposition/opposition.c) | Replay a thumb-opposition trajectory generated from the hand model in position mode. | Firmware 3.0.0 or later and bundled replay data. |
 | [`7_mit_sweep.c`](wuji_hand_2/7_mit_sweep.c) | Move joint 0 through a cosine sweep in MIT_V2 mode. | Firmware 3.1.0 or later. All joints online. Moves the hand. |
 | [`8_position_mode.c`](wuji_hand_2/8_position_mode.c) | Move all joints through a cosine sweep in position mode. | Firmware 3.0.0 or later. All joints online. |
 | [`9_recording.c`](wuji_hand_2/9_recording.c) | Record joint states and diagnostics to MCAP, with pause, resume, live status, quality metrics, and alerts. | Supply `--output FILE`. |

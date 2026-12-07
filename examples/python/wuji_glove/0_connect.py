@@ -63,12 +63,12 @@ def main():
         operation = "read serial number"
         print(f"Connected: {device.serial_number}")
         operation = "read firmware version"
-        print(f"Firmware version: {device.version().get()}")
+        print(f"Firmware version: {device.firmware_version().get()}")
         operation = "read hardware version"
         hardware = device.hw_version().get()
         print(f"Hardware version: {hardware.major}.{hardware.minor}.{hardware.patch}")
         operation = "read hand side"
-        print(f"Handedness: {device.hand_side().get()}")
+        print(f"Handedness: {device.handedness().get()}")
         operation = "list parameters"
         for param in device.params():
             print(f"Parameter: {param.path}, readable={param.can_get}, writable={param.can_set}")

@@ -427,7 +427,7 @@ int main(int argc, char **argv) {
         side = raw_side == 0 ? WUJI_HANDEDNESS_RIGHT : WUJI_HANDEDNESS_LEFT;
     }
     char glove_side[16];
-    CHECK(wuji_glove_get_hand_side(glove, glove_side, sizeof(glove_side), NULL));
+    CHECK(wuji_glove_get_handedness(glove, glove_side, sizeof(glove_side), NULL));
     if ((side != WUJI_HANDEDNESS_LEFT && side != WUJI_HANDEDNESS_RIGHT) ||
         strcmp(glove_side, side == WUJI_HANDEDNESS_LEFT ? "left" : "right") != 0) {
         fprintf(stderr, "Error: hand and glove must have matching handedness\n"); result = 1; goto cleanup;
