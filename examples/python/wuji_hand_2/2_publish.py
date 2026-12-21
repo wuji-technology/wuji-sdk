@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Purpose:
-    Publish joint commands to smoothly return Wuji Hand 2 to zero and hold.
+    Publish joint commands to smoothly return WUJI Hand 2 to zero and hold.
 Prerequisites:
     Install wuji-sdk. All 20 joints must be online. Keep the hand clear of
     people and objects; this example moves every joint.
@@ -131,7 +131,7 @@ def main():
         device = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(device, WujiHand2):
-            raise RuntimeError(f"expected Wuji Hand 2, got {type(device).__name__}")
+            raise RuntimeError(f"expected WUJI Hand 2, got {type(device).__name__}")
         operation = "verify serial number"
         if args.sn is not None and device.serial_number != args.sn:
             raise RuntimeError("connected serial number differs from --sn")

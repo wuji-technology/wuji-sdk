@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Purpose:
-    Subscribe to Wuji Hand 2 joint states and IMU data with a callback.
+    Subscribe to WUJI Hand 2 joint states and IMU data with a callback.
 Prerequisites:
-    Install wuji-sdk and make one Wuji Hand 2 reachable. Use --sn if several
+    Install wuji-sdk and make one WUJI Hand 2 reachable. Use --sn if several
     devices are discoverable.
 Usage:
     python 1_subscribe_callback.py
@@ -57,7 +57,7 @@ def main():
         device = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(device, WujiHand2):
-            raise RuntimeError(f"expected Wuji Hand 2, got {type(device).__name__}")
+            raise RuntimeError(f"expected WUJI Hand 2, got {type(device).__name__}")
         operation = "read serial number"
         print(f"Connected: {device.serial_number}")
         operation = "subscribe joint states"

@@ -3,7 +3,7 @@
 Purpose:
     Read or update the device IP address and data port.
 Prerequisites:
-    Install wuji-sdk and connect a reachable Wuji Glove.
+    Install wuji-sdk and connect a reachable WUJI Glove.
 Usage:
     python 12_network_config.py
     python 12_network_config.py --sn DEVICE_SN --ip 192.168.1.100 --port 50001
@@ -53,7 +53,7 @@ def main():
         device = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(device, WujiGlove):
-            raise RuntimeError(f"expected Wuji Glove, got {type(device).__name__}")
+            raise RuntimeError(f"expected WUJI Glove, got {type(device).__name__}")
         operation = "read serial number"
         print(f"Connected: {device.serial_number}")
         operation = "read ip"

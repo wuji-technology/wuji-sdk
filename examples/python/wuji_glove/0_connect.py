@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Purpose:
-    Scan for devices, then connect to one Wuji Glove and print its identity.
+    Scan for devices, then connect to one WUJI Glove and print its identity.
 Prerequisites:
-    Install wuji-sdk and connect a reachable Wuji Glove running firmware 1.0.4
+    Install wuji-sdk and connect a reachable WUJI Glove running firmware 1.0.4
     or later. Automatic connection requires exactly one discovered device;
     use --sn when several are present.
 Usage:
@@ -59,7 +59,7 @@ def main():
         device = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(device, WujiGlove):
-            raise RuntimeError(f"expected Wuji Glove, got {type(device).__name__}")
+            raise RuntimeError(f"expected WUJI Glove, got {type(device).__name__}")
         operation = "read serial number"
         print(f"Connected: {device.serial_number}")
         operation = "read firmware version"

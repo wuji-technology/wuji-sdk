@@ -1,7 +1,7 @@
 /*
- * Wuji Hand — tactile glove status + pressure summary.
+ * WUJI Hand — tactile glove status + pressure summary.
  *
- * Auto-detects and connects to a Wuji Hand, then each subscription reports its
+ * Auto-detects and connects to a WUJI Hand, then each subscription reports its
  * own stream: the status callback logs detach events, the pressure callback
  * prints a summary every 0.5 s while frames flow. The tactile glove pairs at
  * connect time only — plug it in before connecting; after a re-plug,
@@ -108,7 +108,7 @@ int main(void) {
     int exit_code = 0;
     signal(SIGINT, on_sigint);
 
-    printf("Wuji SDK version: %s\n", wuji_version());
+    printf("WUJI SDK version: %s\n", wuji_version());
 
     WujiInitOptions opts = { .log_level = 3 };
     if (wuji_init(&opts) != WUJI_STATUS_OK) {
@@ -116,7 +116,7 @@ int main(void) {
         return 1;
     }
 
-    /* Scan and connect to the first Wuji Hand (selected by device_id). */
+    /* Scan and connect to the first WUJI Hand (selected by device_id). */
     WujiDiscoveredDevice *list = NULL;
     size_t n_dev = 0;
     if (wuji_scan_devices(NULL, &list, &n_dev) != WUJI_STATUS_OK) {
@@ -136,7 +136,7 @@ int main(void) {
         if (idx == n_dev && list[i].device_id == WUJI_DEVICE_TYPE_WUJI_HAND) idx = i;
     }
     if (idx == n_dev) {
-        printf("No Wuji Hand found among the scanned devices\n");
+        printf("No WUJI Hand found among the scanned devices\n");
         wuji_discovered_device_free(list, n_dev);
         wuji_shutdown();
         return 0;

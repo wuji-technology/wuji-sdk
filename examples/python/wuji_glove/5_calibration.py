@@ -3,7 +3,7 @@
 Purpose:
     Calibrate a glove hand model.
 Prerequisites:
-    Install wuji-sdk, connect a Wuji Glove, and select a named SDK user.
+    Install wuji-sdk, connect a WUJI Glove, and select a named SDK user.
 Usage:
     python 5_calibration.py
     python 5_calibration.py --sn DEVICE_SN
@@ -234,7 +234,7 @@ class TerminalProgress:
         title, guide = pose_text(pose)
 
         print("\033[2J\033[H", end="")
-        print("Wuji Glove Hand Model Calibration")
+        print("WUJI Glove Hand Model Calibration")
         print(sep)
 
         if state == "done":
@@ -292,7 +292,7 @@ async def run(args):
         glove = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(glove, WujiGlove):
-            raise RuntimeError(f"expected Wuji Glove, got {type(glove).__name__}")
+            raise RuntimeError(f"expected WUJI Glove, got {type(glove).__name__}")
         operation = "read serial number"
         print(f"Connected: {glove.serial_number}")
         operation = "read current SDK user"

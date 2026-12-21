@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Publish example - Wuji Hand grasp loop (open/close finger motion).
+Publish example - WUJI Hand grasp loop (open/close finger motion).
 
-Auto-detect and connect to a Wuji Hand, enable motors, then continuously open and
+Auto-detect and connect to a WUJI Hand, enable motors, then continuously open and
 close the four non-thumb fingers with a smooth sinusoidal curl at 200 Hz until
 Ctrl+C.
 
@@ -60,7 +60,7 @@ def main():
     devices = [dev for dev in all_devices if dev.device_type == DeviceType.WujiHand]
 
     if not devices:
-        print("No Wuji Hand devices found")
+        print("No WUJI Hand devices found")
         return 1
 
     hand: WujiHand = manager.connect(sn=devices[0].sn, device_name="wuji_hand")

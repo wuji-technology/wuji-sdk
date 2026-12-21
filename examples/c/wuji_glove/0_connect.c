@@ -1,9 +1,9 @@
 /*
  * Purpose:
- *   Scan for devices, then connect to one Wuji Glove and print its identity.
+ *   Scan for devices, then connect to one WUJI Glove and print its identity.
  * Prerequisites:
  *   Install the C SDK.
- *   A reachable Wuji Glove running firmware 1.0.4 or later.
+ *   A reachable WUJI Glove running firmware 1.0.4 or later.
  *   Automatic connection requires exactly one discovered device;
  *   use --sn when several are present.
  * Usage:
@@ -131,7 +131,7 @@ int main(int argc, char **argv) {
         goto cleanup;
     }
     if (device_type != WUJI_DEVICE_TYPE_WUJI_GLOVE) {
-        fprintf(stderr, "Error: expected Wuji Glove, got device type %d\n", (int)device_type);
+        fprintf(stderr, "Error: expected WUJI Glove, got device type %d\n", (int)device_type);
         result = 1;
         goto cleanup;
     }

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Subscription example - Wuji Hand.
+Subscription example - WUJI Hand.
 
-Auto-detect and connect to a Wuji Hand, then subscribe to the joint_state data
+Auto-detect and connect to a WUJI Hand, then subscribe to the joint_state data
 stream using subscribe().
 
 Usage: python 0_subscribe.py
@@ -28,7 +28,7 @@ def main():
     devices = [dev for dev in all_devices if dev.device_type == DeviceType.WujiHand]
 
     if not devices:
-        print("No Wuji Hand devices found")
+        print("No WUJI Hand devices found")
         return 1
 
     hand: WujiHand | None = None

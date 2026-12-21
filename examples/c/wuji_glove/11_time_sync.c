@@ -2,7 +2,7 @@
  * Purpose:
  *   Synchronize the glove clock with the host clock.
  * Prerequisites:
- *   Install the C SDK and connect a reachable Wuji Glove.
+ *   Install the C SDK and connect a reachable WUJI Glove.
  * Usage:
  *   Build with CMake as described in ../README.md, selecting 11_time_sync.
  *   ./build/glove/11_time_sync
@@ -84,7 +84,7 @@ int main(int argc, char **argv) {
         goto cleanup;
     }
     if (device_type != WUJI_DEVICE_TYPE_WUJI_GLOVE) {
-        fprintf(stderr, "Error: expected Wuji Glove, got device type %d\n", (int)device_type);
+        fprintf(stderr, "Error: expected WUJI Glove, got device type %d\n", (int)device_type);
         result = 1;
         goto cleanup;
     }

@@ -3,7 +3,7 @@
  *   Read hand identity, joint effort limits, and one diagnostics snapshot.
  * Prerequisites:
  *   Install the C SDK.
- *   A reachable Wuji Hand 2. Automatic connection requires exactly one
+ *   A reachable WUJI Hand 2. Automatic connection requires exactly one
  *   discovered device; use --sn when several are present.
  * Usage:
  *   Build with CMake as described in ../README.md, selecting target 3_hand_info.
@@ -142,7 +142,7 @@ int main(int argc, char **argv) {
         goto cleanup;
     }
     if (device_type != WUJI_DEVICE_TYPE_WUJI_HAND_2) {
-        fprintf(stderr, "Error: expected Wuji Hand 2, got device type %d\n", (int)device_type);
+        fprintf(stderr, "Error: expected WUJI Hand 2, got device type %d\n", (int)device_type);
         result = 1;
         goto cleanup;
     }

@@ -2,7 +2,7 @@
  * Purpose:
  *   Reboot the device through its semantic API.
  * Prerequisites:
- *   Install the C SDK and connect a reachable Wuji Hand 2.
+ *   Install the C SDK and connect a reachable WUJI Hand 2.
  * Usage:
  *   Build with CMake as described in ../README.md, selecting 13_reboot.
  *   ./build/13_reboot
@@ -82,7 +82,7 @@ int main(int argc, char **argv) {
         goto cleanup;
     }
     if (device_type != WUJI_DEVICE_TYPE_WUJI_HAND_2) {
-        fprintf(stderr, "Error: expected Wuji Hand 2, got device type %d\n", (int)device_type);
+        fprintf(stderr, "Error: expected WUJI Hand 2, got device type %d\n", (int)device_type);
         result = 1;
         goto cleanup;
     }

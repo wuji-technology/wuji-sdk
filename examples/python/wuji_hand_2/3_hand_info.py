@@ -3,7 +3,7 @@
 Purpose:
     Read hand identity, joint effort limits, and one diagnostics snapshot.
 Prerequisites:
-    Install wuji-sdk and connect a reachable Wuji Hand 2.
+    Install wuji-sdk and connect a reachable WUJI Hand 2.
 Usage:
     python 3_hand_info.py
     python 3_hand_info.py --sn DEVICE_SN
@@ -43,7 +43,7 @@ def main():
         device = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(device, WujiHand2):
-            raise RuntimeError(f"expected Wuji Hand 2, got {type(device).__name__}")
+            raise RuntimeError(f"expected WUJI Hand 2, got {type(device).__name__}")
         operation = "read serial number"
         print(f"Connected: {device.serial_number}")
         operation = "read handedness"

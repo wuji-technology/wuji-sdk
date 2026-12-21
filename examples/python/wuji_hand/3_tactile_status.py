@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Tactile example - Wuji Hand.
+Tactile example - WUJI Hand.
 
-Auto-detect and connect to a Wuji Hand, check tactile glove status, and print a
+Auto-detect and connect to a WUJI Hand, check tactile glove status, and print a
 small pressure summary when frames are available.
 
 The tactile glove pairs at connect time only — plug it in before running; after
@@ -45,7 +45,7 @@ def main():
     devices = [dev for dev in all_devices if dev.device_type == DeviceType.WujiHand]
 
     if not devices:
-        print("No Wuji Hand devices found")
+        print("No WUJI Hand devices found")
         return 1
 
     hand: WujiHand = manager.connect(sn=devices[0].sn, device_name="wuji_hand")

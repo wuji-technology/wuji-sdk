@@ -1,10 +1,10 @@
-# Wuji SDK Docker Example
+# WUJI SDK Docker Example
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE) [![Release](https://img.shields.io/github/v/release/wuji-technology/wuji-sdk)](https://github.com/wuji-technology/wuji-sdk/releases)
 
 Run the Python SDK in an Ubuntu container with a non-root `wuji` user. The image installs the latest stable SDK from PyPI when built. It provides a runtime for applications mounted from the host.
 
-For SDK usage, see the [Python examples](../examples/python/README.md) and the [Wuji Docs Center](https://docs.wuji.tech/).
+For SDK usage, see the [Python examples](../examples/python/README.md) and the [WUJI Docs Center](https://docs.wuji.tech/).
 
 ## Tested Platforms
 
@@ -19,7 +19,7 @@ For SDK usage, see the [Python examples](../examples/python/README.md) and the [
 
 - A Linux host with Docker Engine installed.
 - For Ethernet devices, a host network interface on the device's subnet that permits UDP broadcasts and SDK traffic.
-- For Wuji Hand, host USB access configured as described in [USB Devices](#usb-devices).
+- For WUJI Hand, host USB access configured as described in [USB Devices](#usb-devices).
 
 The runtime uses Ubuntu 22.04 and Python 3.10.
 
@@ -71,7 +71,7 @@ Run a read-only example in the container shell:
 
 ```bash
 python /examples/wuji_hand_2/1_subscribe_callback.py
-# Or, for a Wuji Glove:
+# Or, for a WUJI Glove:
 python /examples/wuji_glove/1_subscribe_callback.py
 ```
 
@@ -79,7 +79,7 @@ To run an application without a shell, append its command to the same `docker ru
 
 ## USB Devices
 
-Connect Wuji Hand to the host by USB, and mount `/dev/bus/usb` in the container as shown below. If a tactile glove is attached, also pass its serial port, such as `/dev/ttyACM0`, to the container.
+Connect WUJI Hand to the host by USB, and mount `/dev/bus/usb` in the container as shown below. If a tactile glove is attached, also pass its serial port, such as `/dev/ttyACM0`, to the container.
 
 ### Host Permissions
 
@@ -95,7 +95,7 @@ sudo udevadm control --reload-rules
 
 Reconnect the devices after loading the rules. Check their permissions with `ls -l /dev/bus/usb/*/*` and, when an attachment is present, `ls -l /dev/ttyACM*`. These host rules grant read/write access without adding a user group.
 
-### Run Wuji Hand
+### Run WUJI Hand
 
 Stop the earlier container before reusing its name. From this `docker/` directory:
 

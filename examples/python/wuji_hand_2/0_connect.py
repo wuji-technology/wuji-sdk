@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Purpose:
-    Scan for devices, then connect to one Wuji Hand 2 and print its identity.
+    Scan for devices, then connect to one WUJI Hand 2 and print its identity.
 Prerequisites:
-    Install wuji-sdk and connect a reachable Wuji Hand 2. Automatic connection
+    Install wuji-sdk and connect a reachable WUJI Hand 2. Automatic connection
     requires exactly one discovered device; use --sn when several are present.
 Usage:
     python 0_connect.py
@@ -57,7 +57,7 @@ def main():
         device = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(device, WujiHand2):
-            raise RuntimeError(f"expected Wuji Hand 2, got {type(device).__name__}")
+            raise RuntimeError(f"expected WUJI Hand 2, got {type(device).__name__}")
         operation = "read serial number"
         print(f"Connected: {device.serial_number}")
         operation = "read firmware version"

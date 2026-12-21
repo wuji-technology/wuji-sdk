@@ -4,7 +4,7 @@ Purpose:
     Calibrate the glove tactile contact model.
 Prerequisites:
     Install a wuji-sdk build with model training support on Linux or macOS.
-    Connect a Wuji Glove and prepare to perform the prompted motions.
+    Connect a WUJI Glove and prepare to perform the prompted motions.
 Usage:
     python 7_tactile_calibration.py
     python 7_tactile_calibration.py --sn DEVICE_SN
@@ -106,7 +106,7 @@ async def run(args):
         glove = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(glove, WujiGlove):
-            raise RuntimeError(f"expected Wuji Glove, got {type(glove).__name__}")
+            raise RuntimeError(f"expected WUJI Glove, got {type(glove).__name__}")
         operation = "read serial number"
         print(f"Connected: {glove.serial_number}")
         operation = "calibrate tactile model"
