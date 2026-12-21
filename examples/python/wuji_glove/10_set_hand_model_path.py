@@ -3,7 +3,7 @@
 Purpose:
     Set and read back a custom hand model path.
 Prerequisites:
-    Install wuji-sdk, connect a Wuji Glove, and select a named SDK user.
+    Install wuji-sdk, connect a WUJI Glove, and select a named SDK user.
     Provide a readable hand URDF file; the default SDK user cannot set one.
 Usage:
     python 10_set_hand_model_path.py --hand-model-path /absolute/path/to/hand.urdf
@@ -49,7 +49,7 @@ def main():
         glove = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(glove, WujiGlove):
-            raise RuntimeError(f"expected Wuji Glove, got {type(glove).__name__}")
+            raise RuntimeError(f"expected WUJI Glove, got {type(glove).__name__}")
         operation = "read serial number"
         print(f"Connected: {glove.serial_number}")
         operation = "set hand model path"

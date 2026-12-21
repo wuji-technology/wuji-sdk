@@ -10,7 +10,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 #     -DWUJI_SDK_INCLUDE_DIR=/path/to/sdk/include \
 #     -DWUJI_SDK_LIB=/path/to/sdk/lib/libwuji_sdk_c.so   # macOS: .dylib
 #
-# NOTE: Wuji Hand support is validated on the Linux x86_64 / aarch64 (gnu)
+# NOTE: WUJI Hand support is validated on the Linux x86_64 / aarch64 (gnu)
 # tarballs. The driver is built into libwuji_sdk_c.so — nothing else to deploy.
 # The examples exit cleanly when no hand is connected.
 set(WUJI_SDK_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../include" CACHE PATH

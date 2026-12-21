@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Purpose:
-    Record Wuji Hand 2 streams to an MCAP file.
+    Record WUJI Hand 2 streams to an MCAP file.
 Prerequisites:
-    Install wuji-sdk and connect a reachable Wuji Hand 2.
+    Install wuji-sdk and connect a reachable WUJI Hand 2.
 Usage:
     python 9_recording.py --output recording.mcap
     python 9_recording.py --output recording.mcap --sn DEVICE_SN
@@ -75,7 +75,7 @@ async def run(args):
         hand = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(hand, WujiHand2):
-            raise RuntimeError(f"expected Wuji Hand 2, got {type(hand).__name__}")
+            raise RuntimeError(f"expected WUJI Hand 2, got {type(hand).__name__}")
         operation = "read serial number"
         print(f"Connected: {hand.serial_number}")
         operation = "create recorder"

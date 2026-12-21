@@ -1,9 +1,9 @@
 /*
  * Purpose:
- *   Drive a Wuji Hand or Wuji Hand 2 from Wuji Glove keypoints.
+ *   Drive a WUJI Hand or WUJI Hand 2 from WUJI Glove keypoints.
  * Prerequisites:
  *   Install the C SDK. Use a hand and glove with matching handedness.
- *   Wuji Hand 2 needs firmware 3.0.0 or later.
+ *   WUJI Hand 2 needs firmware 3.0.0 or later.
  *   Keep the hand clear of people and objects.
  * Usage:
  *   Build with CMake as described in ../README.md, selecting 1_teleop_real.
@@ -12,10 +12,10 @@
  * Expected Behavior:
  *   Select an SDK user before connecting. Enter keeps the current user.
  *   Without serial numbers, select the last hand and glove found by scanning.
- *   Use a 1.5 A effort limit and 5 Hz LowPass controller for Wuji Hand, or
+ *   Use a 1.5 A effort limit and 5 Hz LowPass controller for WUJI Hand, or
  *   position mode with a
- *   40 Hz command cutoff for Wuji Hand 2. Retarget at up to 120 Hz.
- *   Wuji Hand 2 first ramps from its current pose over 1 second.
+ *   40 Hz command cutoff for WUJI Hand 2. Retarget at up to 120 Hz.
+ *   WUJI Hand 2 first ramps from its current pose over 1 second.
  *   Stop with an error if no new glove skeleton frame arrives for 5 seconds.
  *   On exit, close streams, disable, disconnect, and restore the SDK user.
  *   Exit 0 on completion or Ctrl-C, 1 on execution or cleanup failure,
@@ -407,14 +407,14 @@ int main(int argc, char **argv) {
     if (is_hand2) {
         if (wuji_dev_device_type(hand, &device_type) != WUJI_STATUS_OK) { report_sdk_error("wuji_dev_device_type"); result = 1; goto cleanup; }
         if (device_type != WUJI_DEVICE_TYPE_WUJI_HAND_2) {
-            fprintf(stderr, "Error: expected Wuji Hand 2, got device type %d\n", (int)device_type); result = 1; goto cleanup;
+            fprintf(stderr, "Error: expected WUJI Hand 2, got device type %d\n", (int)device_type); result = 1; goto cleanup;
         }
     }
     hand_checked = 1;
     CHECK(wuji_connect(&glove_target, "glove", NULL, &glove));
     if (wuji_dev_device_type(glove, &device_type) != WUJI_STATUS_OK) { report_sdk_error("wuji_dev_device_type"); result = 1; goto cleanup; }
     if (device_type != WUJI_DEVICE_TYPE_WUJI_GLOVE) {
-        fprintf(stderr, "Error: expected Wuji Glove, got device type %d\n", (int)device_type); result = 1; goto cleanup;
+        fprintf(stderr, "Error: expected WUJI Glove, got device type %d\n", (int)device_type); result = 1; goto cleanup;
     }
     printf("Connected hand: %s, glove: %s\n", list[hand_index].serial_number, list[glove_index].serial_number);
     WujiHandedness side;

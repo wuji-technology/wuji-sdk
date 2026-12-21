@@ -1,7 +1,7 @@
 /*
- * Wuji Hand — joint-command publisher.
+ * WUJI Hand — joint-command publisher.
  *
- * Auto-detects and connects to a Wuji Hand, enables motors, then streams
+ * Auto-detects and connects to a WUJI Hand, enables motors, then streams
  * zero-position commands (20 WujiJointCommand) at 100 Hz for 3 s through
  * a LowPass realtime controller. Mirrors examples/python/wuji_hand/1_publish.py.
  *
@@ -19,7 +19,7 @@
 
 #include "wuji_sdk.h"
 
-/* WujiHand has 20 joints arranged finger-major (thumb first). */
+/* WUJI Hand has 20 joints arranged finger-major (thumb first). */
 #define JOINT_COUNT 20
 
 #define PUB_HZ 100
@@ -48,7 +48,7 @@ static void print_joint_state(const char *label, struct WujiDevice *dev) {
 int main(void) {
     int exit_code = 0;
 
-    printf("Wuji SDK version: %s\n", wuji_version());
+    printf("WUJI SDK version: %s\n", wuji_version());
 
     WujiInitOptions opts = { .log_level = 3 };
     if (wuji_init(&opts) != WUJI_STATUS_OK) {
@@ -56,7 +56,7 @@ int main(void) {
         return 1;
     }
 
-    /* Scan and connect to the first Wuji Hand (selected by device_id). */
+    /* Scan and connect to the first WUJI Hand (selected by device_id). */
     WujiDiscoveredDevice *list = NULL;
     size_t n_dev = 0;
     if (wuji_scan_devices(NULL, &list, &n_dev) != WUJI_STATUS_OK) {
@@ -76,7 +76,7 @@ int main(void) {
         if (idx == n_dev && list[i].device_id == WUJI_DEVICE_TYPE_WUJI_HAND) idx = i;
     }
     if (idx == n_dev) {
-        printf("No Wuji Hand found among the scanned devices\n");
+        printf("No WUJI Hand found among the scanned devices\n");
         wuji_discovered_device_free(list, n_dev);
         wuji_shutdown();
         return 0;

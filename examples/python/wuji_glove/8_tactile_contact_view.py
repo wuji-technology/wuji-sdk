@@ -3,7 +3,7 @@
 Purpose:
     View live tactile contact data.
 Prerequisites:
-    Install wuji-sdk on Linux or macOS and connect a calibrated Wuji Glove.
+    Install wuji-sdk on Linux or macOS and connect a calibrated WUJI Glove.
 Usage:
     python 8_tactile_contact_view.py
     python 8_tactile_contact_view.py --sn DEVICE_SN
@@ -136,7 +136,7 @@ def main():
         glove = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(glove, WujiGlove):
-            raise RuntimeError(f"expected Wuji Glove, got {type(glove).__name__}")
+            raise RuntimeError(f"expected WUJI Glove, got {type(glove).__name__}")
         operation = "read serial number"
         print(f"Connected: {glove.serial_number}")
         value = clamp_sensitivity(args.sensitivity)

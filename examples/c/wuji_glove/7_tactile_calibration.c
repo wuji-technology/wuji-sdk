@@ -3,7 +3,7 @@
  *   Calibrate the glove tactile contact model.
  * Prerequisites:
  *   Install a C SDK build with model training support on Linux or macOS.
- *   Connect a Wuji Glove and prepare to perform the prompted motions.
+ *   Connect a WUJI Glove and prepare to perform the prompted motions.
  * Usage:
  *   Build with CMake as described in ../README.md, selecting 7_tactile_calibration.
  *   ./build/glove/7_tactile_calibration
@@ -246,7 +246,7 @@ int main(int argc, char **argv) {
         goto cleanup;
     }
     if (device_type != WUJI_DEVICE_TYPE_WUJI_GLOVE) {
-        fprintf(stderr, "Error: expected Wuji Glove, got device type %d\n", (int)device_type);
+        fprintf(stderr, "Error: expected WUJI Glove, got device type %d\n", (int)device_type);
         result = 1;
         goto cleanup;
     }

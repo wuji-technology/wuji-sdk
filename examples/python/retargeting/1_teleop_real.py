@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Purpose:
-    Drive a Wuji Hand or Wuji Hand 2 from Wuji Glove keypoints.
+    Drive a WUJI Hand or WUJI Hand 2 from WUJI Glove keypoints.
 Prerequisites:
     Install wuji-sdk and numpy. Use a hand and glove with matching handedness.
-    Wuji Hand 2 needs firmware 3.0.0 or later.
+    WUJI Hand 2 needs firmware 3.0.0 or later.
     Keep the hand clear of people and objects.
 Usage:
     python 1_teleop_real.py
@@ -12,10 +12,10 @@ Usage:
 Expected Behavior:
     Select an SDK user before connecting. Enter keeps the current user.
     Without serial numbers, select the last hand and glove found by scanning.
-    Use a 1.5 A effort limit and 5 Hz LowPass controller for Wuji Hand, or
+    Use a 1.5 A effort limit and 5 Hz LowPass controller for WUJI Hand, or
     position mode with a
-    40 Hz command cutoff for Wuji Hand 2. Retarget at up to 120 Hz.
-    Wuji Hand 2 first ramps from its current pose over 1 second.
+    40 Hz command cutoff for WUJI Hand 2. Retarget at up to 120 Hz.
+    WUJI Hand 2 first ramps from its current pose over 1 second.
     Stop with an error if no new glove skeleton frame arrives for 5 seconds.
     On exit, close streams, disable, disconnect, and restore the SDK user.
     Exit 0 on completion or Ctrl-C, 1 on execution or cleanup failure,
@@ -229,13 +229,13 @@ def main():
         device = manager.connect(sn=hand_info.sn, device_name="hand")
         operation = "check device type"
         if not isinstance(device, (WujiHand, WujiHand2)):
-            raise RuntimeError(f"expected Wuji Hand or Wuji Hand 2, got {type(device).__name__}")
+            raise RuntimeError(f"expected WUJI Hand or WUJI Hand 2, got {type(device).__name__}")
         hand = device
         operation = "connect"
         glove = manager.connect(sn=glove_info.sn, device_name="glove")
         operation = "check device type"
         if not isinstance(glove, WujiGlove):
-            raise RuntimeError(f"expected Wuji Glove, got {type(glove).__name__}")
+            raise RuntimeError(f"expected WUJI Glove, got {type(glove).__name__}")
         operation = "read serial number"
         print(f"Connected hand: {hand.serial_number}, glove: {glove.serial_number}")
         is_hand2 = isinstance(hand, WujiHand2)
@@ -245,7 +245,7 @@ def main():
         if side not in ("left", "right") or glove.handedness().get() != side:
             raise RuntimeError("hand and glove must have matching handedness")
         handedness = Handedness.Left if side == "left" else Handedness.Right
-        # Disable joints before switching the Wuji Hand 2 control mode.
+        # Disable joints before switching the WUJI Hand 2 control mode.
         operation = "disable joints"
         hand.disable()
         if is_hand2:

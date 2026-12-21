@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/wuji-technology/wuji-sdk?cacheSeconds=3600)](https://github.com/wuji-technology/wuji-sdk/releases)
 
-SDKs for Wuji series devices (Wuji Glove, WujiHand, Wuji Hand 2, and other peripherals): automatic device discovery, connection management, and real-time data streaming — rich hand-tracking data (joint angles, skeleton, fingertip poses), tactile/EMF sensing, multi-channel MCAP recording, and hand retargeting (map keypoints to hand joint commands).
+SDKs for WUJI series devices (WUJI Glove, WUJI Hand, WUJI Hand 2, and other peripherals): automatic device discovery, connection management, and real-time data streaming — rich hand-tracking data (joint angles, skeleton, fingertip poses), tactile/EMF sensing, multi-channel MCAP recording, and hand retargeting (map keypoints to hand joint commands).
 
 ## SDKs
 
@@ -13,7 +13,7 @@ SDKs for Wuji series devices (Wuji Glove, WujiHand, Wuji Hand 2, and other perip
 
 Each language folder under examples/ includes a README covering setup and usage.
 
-On Windows, the supported examples cover scanning, connecting, subscribing, and recording for Wuji Glove and Wuji Hand 2 in C and Python. See the supported [Python examples](examples/python/README.md#windows-examples) and [C examples](examples/c/README.md#windows-examples). The other examples are available for Linux and macOS.
+On Windows, the supported examples cover scanning, connecting, subscribing, and recording for WUJI Glove and WUJI Hand 2 in C and Python. See the supported [Python examples](examples/python/README.md#windows-examples) and [C examples](examples/c/README.md#windows-examples). The other examples are available for Linux and macOS.
 
 The Python SDK is the primary, full-featured interface. The C SDK exposes a C API (`libwuji_sdk_c.so` on Linux, `libwuji_sdk_c.dylib` on macOS, `wuji_sdk_c.dll` with `libwuji_sdk_c.dll.a` on Windows, plus `wuji_sdk.h`) for native/embedded integration.
 
@@ -40,7 +40,7 @@ The Python SDK is the primary, full-featured interface. The C SDK exposes a C AP
 
 ## Documentation
 
-For detailed documentation, see the [Wuji Docs Center](https://docs.wuji.tech/docs/en/wuji-sdk/latest).
+For detailed documentation, see the [WUJI Docs Center](https://docs.wuji.tech/docs/en/wuji-sdk/latest).
 
 ## Release notes
 

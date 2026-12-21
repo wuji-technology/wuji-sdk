@@ -1,12 +1,12 @@
 # wuji-sdk (C)
 
-C examples for Wuji Glove, Wuji Hand 2, Wuji Hand, and hand retargeting. Build them against the prebuilt SDK header and shared library.
+C examples for WUJI Glove, WUJI Hand 2, WUJI Hand, and hand retargeting. Build them against the prebuilt SDK header and shared library.
 
 See the [SDK documentation](https://docs.wuji.tech/docs/en/wuji-sdk/latest) for API details and the [Python examples](../python/README.md) for the Python SDK.
 
 ## Download
 
-The example source files are included in this package. Find `VERSION` in the package name `wuji-sdk-examples-<VERSION>.zip` or its extracted root directory. From the [Wuji SDK Releases](https://github.com/wuji-technology/wuji-sdk/releases), select the release tagged `v<VERSION>` and download the C SDK archive for your platform from that release.
+The example source files are included in this package. Find `VERSION` in the package name `wuji-sdk-examples-<VERSION>.zip` or its extracted root directory. From the [WUJI SDK Releases](https://github.com/wuji-technology/wuji-sdk/releases), select the release tagged `v<VERSION>` and download the C SDK archive for your platform from that release.
 
 Linux, macOS, and Android archives use the name `wuji-sdk-c-<VERSION>-<TARGET>.tar.gz`. Windows uses `wuji-sdk-c-<VERSION>-x86_64-windows-gnullvm.zip`. Each archive includes `include/wuji_sdk.h` and the library for its target. The Windows archive also contains runtime DLLs in `bin/` and dependency licenses in `licenses/`.
 
@@ -22,7 +22,7 @@ Linux, macOS, and Android archives use the name `wuji-sdk-c-<VERSION>-<TARGET>.t
 
 The Android library uses bionic, supports 16 KB pages, and is intended for Android NDK integration. The build commands below target desktop platforms.
 
-Wuji Hand requires the Linux or macOS SDK package. Its functions return `WUJI_STATUS_ERR_UNSUPPORTED` in the Android and Windows packages. See [Windows Examples](#windows-examples) for the Windows example list.
+WUJI Hand requires the Linux or macOS SDK package. Its functions return `WUJI_STATUS_ERR_UNSUPPORTED` in the Android and Windows packages. See [Windows Examples](#windows-examples) for the Windows example list.
 
 ## Build with CMake
 
@@ -75,7 +75,7 @@ Both Windows builds copy the runtime DLLs beside the executables. Keep those DLL
 
 ## Quick Start
 
-After building the Wuji Glove examples, scan and list devices, then connect one Wuji Glove and print its identity:
+After building the WUJI Glove examples, scan and list devices, then connect one WUJI Glove and print its identity:
 
 ```bash
 ./build/glove/0_connect
@@ -89,7 +89,7 @@ Automatic connection requires exactly one discovered device. If several devices 
 
 On Windows, run `./build/glove/0_connect.exe` in PowerShell. For the MSVC build above, use `build/glove-msvc/` instead.
 
-To use another category, replace `examples/c/wuji_glove` in the CMake command with `examples/c/wuji_hand_2`, `examples/c/wuji_hand`, or `examples/c/retargeting`, and choose a separate build directory. Each category has its own CMake project. For ordinary examples, run the executable named after the source file without the `.c` extension. For Wuji Hand 2, start with [`0_connect.c`](wuji_hand_2/0_connect.c).
+To use another category, replace `examples/c/wuji_glove` in the CMake command with `examples/c/wuji_hand_2`, `examples/c/wuji_hand`, or `examples/c/retargeting`, and choose a separate build directory. Each category has its own CMake project. For ordinary examples, run the executable named after the source file without the `.c` extension. For WUJI Hand 2, start with [`0_connect.c`](wuji_hand_2/0_connect.c).
 
 ## Examples
 
@@ -97,40 +97,40 @@ Each source file starts with its prerequisites, usage, and expected behavior. Or
 
 The C SDK uses callback subscriptions. It has no async/await equivalent of the Python `subscribe_async` examples.
 
-### Wuji Glove
+### WUJI Glove
 
 | Example | Function | Preparation |
 | --- | --- | --- |
-| [`0_connect.c`](wuji_glove/0_connect.c) | Scan, connect, and list parameters and topics. Set connection options when using a serial number. | One Wuji Glove. |
-| [`1_subscribe_callback.c`](wuji_glove/1_subscribe_callback.c) | Receive glove streams, including palm IMU and fingertip poses, through callbacks. | One Wuji Glove. |
+| [`0_connect.c`](wuji_glove/0_connect.c) | Scan, connect, and list parameters and topics. Set connection options when using a serial number. | One WUJI Glove. |
+| [`1_subscribe_callback.c`](wuji_glove/1_subscribe_callback.c) | Receive glove streams, including palm IMU and fingertip poses, through callbacks. | One WUJI Glove. |
 | [`2_recording.c`](wuji_glove/2_recording.c) | Record tactile, EMF pose, and hand skeleton streams to MCAP, with pause, resume, live status, quality metrics, and alerts. | Supply `--output FILE`. |
 | [`3_offline_pipeline.c`](wuji_glove/3_offline_pipeline.c) | Compute hand tracking and IMU fusion from synthetic frames. | No device required. |
 | [`4_user.c`](wuji_glove/4_user.c) | Manage SDK users and export, validate, or import their data. | No device required. |
 | [`5_calibration.c`](wuji_glove/5_calibration.c) | Run hand model calibration with terminal guidance or text feedback. | Select a named SDK user. |
-| [`6_set_stream_rate.c`](wuji_glove/6_set_stream_rate.c) | Set the EMF pose stream rate and restore its default. | One Wuji Glove. |
+| [`6_set_stream_rate.c`](wuji_glove/6_set_stream_rate.c) | Set the EMF pose stream rate and restore its default. | One WUJI Glove. |
 | [`7_tactile_calibration.c`](wuji_glove/7_tactile_calibration.c) | Collect motions, review recordings, and train a tactile contact model. | SDK build with model training support. |
-| [`8_tactile_contact_view.c`](wuji_glove/8_tactile_contact_view.c) | Display tactile contacts and adjust sensitivity. | Calibrated Wuji Glove. |
-| [`9_tactile_residual_view.c`](wuji_glove/9_tactile_residual_view.c) | Display tactile residuals and adjust the display threshold. | Calibrated Wuji Glove. |
+| [`8_tactile_contact_view.c`](wuji_glove/8_tactile_contact_view.c) | Display tactile contacts and adjust sensitivity. | Calibrated WUJI Glove. |
+| [`9_tactile_residual_view.c`](wuji_glove/9_tactile_residual_view.c) | Display tactile residuals and adjust the display threshold. | Calibrated WUJI Glove. |
 | [`10_set_hand_model_path.c`](wuji_glove/10_set_hand_model_path.c) | Set and read back a custom hand model path. | Named SDK user and `--hand-model-path FILE`. |
-| [`11_time_sync.c`](wuji_glove/11_time_sync.c) | Synchronize the glove clock and print timing measurements. | One Wuji Glove. |
+| [`11_time_sync.c`](wuji_glove/11_time_sync.c) | Synchronize the glove clock and print timing measurements. | One WUJI Glove. |
 | [`12_network_config.c`](wuji_glove/12_network_config.c) | Read IP and port, and optionally write new settings. | Supply `--ip` or `--port` to change settings. |
 | [`13_reboot.c`](wuji_glove/13_reboot.c) | Send a device reboot request. | Reboots the connected device. |
 
-### Wuji Hand 2
+### WUJI Hand 2
 
 | Example | Function | Preparation |
 | --- | --- | --- |
-| [`0_connect.c`](wuji_hand_2/0_connect.c) | Scan, connect, and list parameters and topics. Set connection options when using a serial number. | One Wuji Hand 2. |
-| [`1_subscribe_callback.c`](wuji_hand_2/1_subscribe_callback.c) | Receive joint states and IMU data through callbacks. | One Wuji Hand 2. |
+| [`0_connect.c`](wuji_hand_2/0_connect.c) | Scan, connect, and list parameters and topics. Set connection options when using a serial number. | One WUJI Hand 2. |
+| [`1_subscribe_callback.c`](wuji_hand_2/1_subscribe_callback.c) | Receive joint states and IMU data through callbacks. | One WUJI Hand 2. |
 | [`2_publish.c`](wuji_hand_2/2_publish.c) | Return all joints to zero and hold through published commands. | Firmware 3.1.0 or later. All joints online. Moves the hand. |
-| [`3_hand_info.c`](wuji_hand_2/3_hand_info.c) | Read identity, effort limits, and diagnostics with fault descriptions. | One Wuji Hand 2. |
-| [`4_set_stream_rate.c`](wuji_hand_2/4_set_stream_rate.c) | Set the joint-state stream rate and restore its default. | One Wuji Hand 2. |
-| [`5_export_flash_logs.c`](wuji_hand_2/5_export_flash_logs.c) | Export device log history to JSONL. | One Wuji Hand 2. |
+| [`3_hand_info.c`](wuji_hand_2/3_hand_info.c) | Read identity, effort limits, and diagnostics with fault descriptions. | One WUJI Hand 2. |
+| [`4_set_stream_rate.c`](wuji_hand_2/4_set_stream_rate.c) | Set the joint-state stream rate and restore its default. | One WUJI Hand 2. |
+| [`5_export_flash_logs.c`](wuji_hand_2/5_export_flash_logs.c) | Export device log history to JSONL. | One WUJI Hand 2. |
 | [`6_opposition/opposition.c`](wuji_hand_2/6_opposition/opposition.c) | Replay a thumb-opposition trajectory generated from the hand model in position mode. | Firmware 3.0.0 or later and bundled replay data. |
 | [`7_mit_sweep.c`](wuji_hand_2/7_mit_sweep.c) | Move joint 0 through a cosine sweep in MIT_V2 mode. | Firmware 3.1.0 or later. All joints online. Moves the hand. |
 | [`8_position_mode.c`](wuji_hand_2/8_position_mode.c) | Move all joints through a cosine sweep in position mode. | Firmware 3.0.0 or later. All joints online. |
 | [`9_recording.c`](wuji_hand_2/9_recording.c) | Record joint states and diagnostics to MCAP, with pause, resume, live status, quality metrics, and alerts. | Supply `--output FILE`. |
-| [`10_emergency_stop.c`](wuji_hand_2/10_emergency_stop.c) | Send a whole-hand emergency stop. | One Wuji Hand 2. |
+| [`10_emergency_stop.c`](wuji_hand_2/10_emergency_stop.c) | Send a whole-hand emergency stop. | One WUJI Hand 2. |
 | [`11_clear_fault.c`](wuji_hand_2/11_clear_fault.c) | Disable all joints and explicitly clear faults. | Resolve the fault cause first. |
 | [`12_network_config.c`](wuji_hand_2/12_network_config.c) | Read IP and port, and optionally write new settings. | Supply `--ip` or `--port` to change settings. |
 | [`13_reboot.c`](wuji_hand_2/13_reboot.c) | Send a device reboot request. | Reboots the connected device. |
@@ -138,44 +138,44 @@ The C SDK uses callback subscriptions. It has no async/await equivalent of the P
 > [!WARNING]
 > Motion examples enable the hand and start moving it. Keep it clear of people, cables, and nearby objects. Run with direct supervision and be ready to stop the device. Check the source file's prerequisites and expected motion before running.
 
-Copy the complete [`6_opposition/`](wuji_hand_2/6_opposition/) directory, including its replay data. When building the Wuji Hand 2 category, run `6_opposition/6_opposition` inside its build directory. CMake copies `data/` beside the executable. Keep them together when moving the build.
+Copy the complete [`6_opposition/`](wuji_hand_2/6_opposition/) directory, including its replay data. When building the WUJI Hand 2 category, run `6_opposition/6_opposition` inside its build directory. CMake copies `data/` beside the executable. Keep them together when moving the build.
 
-### Wuji Hand
+### WUJI Hand
 
-These examples use the first-generation Wuji Hand. Keep the hand clear of people and objects when running `publish` or `grasp_loop`.
+These examples use the first-generation WUJI Hand. Keep the hand clear of people and objects when running `publish` or `grasp_loop`.
 
 | Example | Function | Preparation |
 | --- | --- | --- |
-| [`0_subscribe.c`](wuji_hand/0_subscribe.c) | Receive joint states. | One Wuji Hand. |
-| [`1_publish.c`](wuji_hand/1_publish.c) | Publish zero-position commands. | One Wuji Hand. |
-| [`2_grasp_loop.c`](wuji_hand/2_grasp_loop.c) | Open and close the four non-thumb fingers. | One Wuji Hand. |
+| [`0_subscribe.c`](wuji_hand/0_subscribe.c) | Receive joint states. | One WUJI Hand. |
+| [`1_publish.c`](wuji_hand/1_publish.c) | Publish zero-position commands. | One WUJI Hand. |
+| [`2_grasp_loop.c`](wuji_hand/2_grasp_loop.c) | Open and close the four non-thumb fingers. | One WUJI Hand. |
 | [`3_tactile_status.c`](wuji_hand/3_tactile_status.c) | Read tactile glove attachment status and pressure. | Attach the tactile glove before connecting the hand. |
 
 ### Retargeting
 
-For teleoperation with Wuji Hand 2, use firmware 3.0.0 or later. The example prompts you to select an SDK user and moves the connected hand. Keep the hand clear of people and objects.
+For teleoperation with WUJI Hand 2, use firmware 3.0.0 or later. The example prompts you to select an SDK user and moves the connected hand. Keep the hand clear of people and objects.
 
 | Example | Function | Preparation |
 | --- | --- | --- |
 | [`0_retarget_session.c`](retargeting/0_retarget_session.c) | Map synthetic hand keypoints to joint positions. | No device required. |
-| [`1_teleop_real.c`](retargeting/1_teleop_real.c) | Drive a Wuji Hand or Wuji Hand 2 from Wuji Glove keypoints. | Hand and glove with matching handedness. |
+| [`1_teleop_real.c`](retargeting/1_teleop_real.c) | Drive a WUJI Hand or WUJI Hand 2 from WUJI Glove keypoints. | Hand and glove with matching handedness. |
 
 ## Windows Examples
 
-The Wuji Glove and Wuji Hand 2 CMake projects build these targets on Windows with LLVM-MinGW or MSVC.
+The WUJI Glove and WUJI Hand 2 CMake projects build these targets on Windows with LLVM-MinGW or MSVC.
 
 | Example | Device | Function |
 | --- | --- | --- |
-| [`wuji_glove/0_connect.c`](wuji_glove/0_connect.c) | Wuji Glove | Connect automatically or by serial number |
-| [`wuji_glove/1_subscribe_callback.c`](wuji_glove/1_subscribe_callback.c) | Wuji Glove | Connect and subscribe with callbacks |
-| [`wuji_glove/2_recording.c`](wuji_glove/2_recording.c) | Wuji Glove | Record tactile, EMF pose, and hand skeleton streams, with pause and resume |
-| [`wuji_hand_2/0_connect.c`](wuji_hand_2/0_connect.c) | Wuji Hand 2 | Scan and list devices, then connect automatically or by serial number |
-| [`wuji_hand_2/1_subscribe_callback.c`](wuji_hand_2/1_subscribe_callback.c) | Wuji Hand 2 | Connect and subscribe to joint states |
-| [`wuji_hand_2/9_recording.c`](wuji_hand_2/9_recording.c) | Wuji Hand 2 | Record joint states and diagnostics to MCAP, with pause and resume |
+| [`wuji_glove/0_connect.c`](wuji_glove/0_connect.c) | WUJI Glove | Connect automatically or by serial number |
+| [`wuji_glove/1_subscribe_callback.c`](wuji_glove/1_subscribe_callback.c) | WUJI Glove | Connect and subscribe with callbacks |
+| [`wuji_glove/2_recording.c`](wuji_glove/2_recording.c) | WUJI Glove | Record tactile, EMF pose, and hand skeleton streams, with pause and resume |
+| [`wuji_hand_2/0_connect.c`](wuji_hand_2/0_connect.c) | WUJI Hand 2 | Scan and list devices, then connect automatically or by serial number |
+| [`wuji_hand_2/1_subscribe_callback.c`](wuji_hand_2/1_subscribe_callback.c) | WUJI Hand 2 | Connect and subscribe to joint states |
+| [`wuji_hand_2/9_recording.c`](wuji_hand_2/9_recording.c) | WUJI Hand 2 | Record joint states and diagnostics to MCAP, with pause and resume |
 
 The remaining C examples use the Linux or macOS SDK packages.
 
-## Migrating Wuji Hand 2 to MIT_V2
+## Migrating WUJI Hand 2 to MIT_V2
 
 Use `ControlMode.MitV2` / `"mit_v2"` in Python, or
 `WUJI_CONTROL_MODE_MIT_V2` in C, for physical joint-torque control.

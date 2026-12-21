@@ -1,10 +1,10 @@
-# Wuji SDK Examples
+# WUJI SDK Examples
 
-This package contains C and Python examples, build files, and example data for Wuji SDK.
+This package contains C and Python examples, build files, and example data for WUJI SDK.
 
 ## Get Started
 
-Download `wuji-sdk-examples-<VERSION>.zip` from [Wuji SDK Releases](https://github.com/wuji-technology/wuji-sdk/releases). `VERSION` is the version in the ZIP filename and the release tag `v<VERSION>`, without the leading `v`. For example, `wuji-sdk-examples-2026.11.9.zip` corresponds to release `v2026.11.9`.
+Download `wuji-sdk-examples-<VERSION>.zip` from [WUJI SDK Releases](https://github.com/wuji-technology/wuji-sdk/releases). `VERSION` is the version in the ZIP filename and the release tag `v<VERSION>`, without the leading `v`. For example, `wuji-sdk-examples-2026.11.9.zip` corresponds to release `v2026.11.9`.
 
 Extract the ZIP and enter its root directory. Replace `VERSION` with the version from the downloaded filename:
 

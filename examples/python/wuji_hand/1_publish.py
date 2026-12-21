@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Publish example - Wuji Hand joint command.
+Publish example - WUJI Hand joint command.
 
-Auto-detect and connect to a Wuji Hand, enable motors, then stream zero-position
+Auto-detect and connect to a WUJI Hand, enable motors, then stream zero-position
 commands at 100 Hz for 3 seconds.
 
 Commands are sent through a LowPass realtime controller.
@@ -43,7 +43,7 @@ def main():
     devices = [dev for dev in all_devices if dev.device_type == DeviceType.WujiHand]
 
     if not devices:
-        print("No Wuji Hand devices found")
+        print("No WUJI Hand devices found")
         return 1
 
     hand: WujiHand = manager.connect(sn=devices[0].sn, device_name="wuji_hand")

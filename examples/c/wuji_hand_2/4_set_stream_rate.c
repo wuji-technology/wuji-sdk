@@ -1,8 +1,8 @@
 /*
  * Purpose:
- *   Set the Wuji Hand 2 joint-state stream rate.
+ *   Set the WUJI Hand 2 joint-state stream rate.
  * Prerequisites:
- *   Install the C SDK and make one Wuji Hand 2 reachable. Use --sn if several
+ *   Install the C SDK and make one WUJI Hand 2 reachable. Use --sn if several
  *   devices are discoverable.
  * Usage:
  *   Build with CMake as described in ../README.md, selecting target 4_set_stream_rate.
@@ -143,7 +143,7 @@ int main(int argc, char **argv) {
         goto cleanup;
     }
     if (device_type != WUJI_DEVICE_TYPE_WUJI_HAND_2) {
-        fprintf(stderr, "Error: expected Wuji Hand 2, got device type %d\n", (int)device_type);
+        fprintf(stderr, "Error: expected WUJI Hand 2, got device type %d\n", (int)device_type);
         result = 1;
         goto cleanup;
     }

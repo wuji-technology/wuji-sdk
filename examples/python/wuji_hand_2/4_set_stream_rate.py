@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Purpose:
-    Set the Wuji Hand 2 joint-state stream rate.
+    Set the WUJI Hand 2 joint-state stream rate.
 Prerequisites:
-    Install wuji-sdk and make one Wuji Hand 2 reachable. Use --sn if several
+    Install wuji-sdk and make one WUJI Hand 2 reachable. Use --sn if several
     devices are discoverable.
 Usage:
     python 4_set_stream_rate.py
@@ -56,7 +56,7 @@ def main():
         device = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(device, WujiHand2):
-            raise RuntimeError(f"expected Wuji Hand 2, got {type(device).__name__}")
+            raise RuntimeError(f"expected WUJI Hand 2, got {type(device).__name__}")
         operation = "read serial number"
         print(f"Connected: {device.serial_number}")
         operation = "subscribe joint states"

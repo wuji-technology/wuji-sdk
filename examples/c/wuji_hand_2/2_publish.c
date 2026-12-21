@@ -1,6 +1,6 @@
 /*
  * Purpose:
- *   Publish joint commands to smoothly return Wuji Hand 2 to zero and hold.
+ *   Publish joint commands to smoothly return WUJI Hand 2 to zero and hold.
  * Prerequisites:
  *   Install the C SDK. All 20 joints must be online. Keep the hand clear of
  *   people and objects; this example moves every joint.
@@ -254,7 +254,7 @@ int main(int argc, char **argv) {
         goto cleanup;
     }
     if (device_type != WUJI_DEVICE_TYPE_WUJI_HAND_2) {
-        fprintf(stderr, "Error: expected Wuji Hand 2, got device type %d\n", (int)device_type);
+        fprintf(stderr, "Error: expected WUJI Hand 2, got device type %d\n", (int)device_type);
         result = 1;
         goto cleanup;
     }

@@ -3,7 +3,7 @@
 Purpose:
     Subscribe to glove data streams with callbacks.
 Prerequisites:
-    Install wuji-sdk and connect a reachable Wuji Glove.
+    Install wuji-sdk and connect a reachable WUJI Glove.
 Usage:
     python 1_subscribe_callback.py
     python 1_subscribe_callback.py --sn DEVICE_SN
@@ -114,7 +114,7 @@ def main():
         glove = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(glove, WujiGlove):
-            raise RuntimeError(f"expected Wuji Glove, got {type(glove).__name__}")
+            raise RuntimeError(f"expected WUJI Glove, got {type(glove).__name__}")
         operation = "read serial number"
         print(f"Connected: {glove.serial_number}")
         operation = "subscribe tactile"

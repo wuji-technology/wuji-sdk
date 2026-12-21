@@ -2,7 +2,7 @@
  * Purpose:
  *   Calibrate a glove hand model.
  * Prerequisites:
- *   Install the C SDK, connect a Wuji Glove, and select a named SDK user.
+ *   Install the C SDK, connect a WUJI Glove, and select a named SDK user.
  * Usage:
  *   Build with CMake as described in ../README.md, selecting 5_calibration.
  *   ./build/glove/5_calibration
@@ -189,7 +189,7 @@ int main(int argc, char **argv) {
         goto cleanup;
     }
     if (device_type != WUJI_DEVICE_TYPE_WUJI_GLOVE) {
-        fprintf(stderr, "Error: expected Wuji Glove, got device type %d\n", (int)device_type);
+        fprintf(stderr, "Error: expected WUJI Glove, got device type %d\n", (int)device_type);
         result = 1;
         goto cleanup;
     }
@@ -533,7 +533,7 @@ static void render_terminal(
     pose_guide(pose, title, sizeof(title), &guide);
 
     printf("\033[2J\033[H");
-    printf("Wuji Glove Hand Model Calibration\n");
+    printf("WUJI Glove Hand Model Calibration\n");
     print_separator(width);
 
     if (feedback->state == WUJI_GLOVE_CALIBRATION_STATE_DONE) {

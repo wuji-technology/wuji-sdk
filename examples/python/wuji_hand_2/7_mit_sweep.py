@@ -3,7 +3,7 @@
 Purpose:
     Publish a cosine sweep in MIT_V2 mode.
 Prerequisites:
-    Install wuji-sdk and connect a reachable Wuji Hand 2. All 20 joints must be online. Keep the hand clear of people and objects.
+    Install wuji-sdk and connect a reachable WUJI Hand 2. All 20 joints must be online. Keep the hand clear of people and objects.
 Usage:
     python 7_mit_sweep.py
     python 7_mit_sweep.py --sn DEVICE_SN
@@ -136,7 +136,7 @@ def main():
         device = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(device, WujiHand2):
-            raise RuntimeError(f"expected Wuji Hand 2, got {type(device).__name__}")
+            raise RuntimeError(f"expected WUJI Hand 2, got {type(device).__name__}")
         operation = "verify serial number"
         if args.sn is not None and device.serial_number != args.sn:
             raise RuntimeError("connected serial number differs from --sn")

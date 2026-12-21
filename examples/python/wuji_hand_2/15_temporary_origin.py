@@ -2,7 +2,7 @@
 """Purpose:
     Display and use temporary joint coordinates in the application.
 Prerequisites:
-    Install wuji-sdk and connect a Wuji Hand 2 with 20 online joints.
+    Install wuji-sdk and connect a WUJI Hand 2 with 20 online joints.
     Before using --send, keep the hand clear and verify Position mode,
     all joints in Ready state, and active finite device soft limits.
 Usage:
@@ -284,7 +284,7 @@ def main(argv=None):
         else:
             hand = manager.auto_connect(device_name="temporary_origin")
         if not isinstance(hand, wuji_sdk.WujiHand2):
-            raise RuntimeError("expected a Wuji Hand 2")
+            raise RuntimeError("expected a WUJI Hand 2")
         run(hand, chosen, target, args.send, args.clear)
         return 0
     finally:

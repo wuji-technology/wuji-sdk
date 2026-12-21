@@ -1,7 +1,7 @@
 /*
- * Wuji Hand — subscribe to the joint_states stream.
+ * WUJI Hand — subscribe to the joint_states stream.
  *
- * Auto-detects and connects to a Wuji Hand, then prints a once-per-second
+ * Auto-detects and connects to a WUJI Hand, then prints a once-per-second
  * report: frame rate + all 20 joint positions (finger-major, one row per
  * finger). Mirrors examples/python/wuji_hand/0_subscribe.py.
  *
@@ -18,7 +18,7 @@
 
 #include "wuji_sdk.h"
 
-/* WujiHand has 20 joints arranged finger-major (thumb first). */
+/* WUJI Hand has 20 joints arranged finger-major (thumb first). */
 #define FINGERS 5
 #define JOINTS_PER_FINGER 4
 #define JOINT_COUNT (FINGERS * JOINTS_PER_FINGER)
@@ -82,7 +82,7 @@ static void on_joint_states(WujiFrameKind kind, const WujiHandJointStates *f, vo
 int main(void) {
     signal(SIGINT, on_sigint);
 
-    printf("Wuji SDK version: %s\n", wuji_version());
+    printf("WUJI SDK version: %s\n", wuji_version());
 
     WujiInitOptions opts = { .log_level = 3 };
     if (wuji_init(&opts) != WUJI_STATUS_OK) {
@@ -90,7 +90,7 @@ int main(void) {
         return 1;
     }
 
-    /* Scan and connect to the first Wuji Hand (selected by device_id). */
+    /* Scan and connect to the first WUJI Hand (selected by device_id). */
     WujiDiscoveredDevice *list = NULL;
     size_t n_dev = 0;
     if (wuji_scan_devices(NULL, &list, &n_dev) != WUJI_STATUS_OK) {
@@ -110,7 +110,7 @@ int main(void) {
         if (idx == n_dev && list[i].device_id == WUJI_DEVICE_TYPE_WUJI_HAND) idx = i;
     }
     if (idx == n_dev) {
-        printf("No Wuji Hand found among the scanned devices\n");
+        printf("No WUJI Hand found among the scanned devices\n");
         wuji_discovered_device_free(list, n_dev);
         wuji_shutdown();
         return 0;

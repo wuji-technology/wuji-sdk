@@ -2,7 +2,7 @@
  * Purpose:
  *   Set and read back a custom hand model path.
  * Prerequisites:
- *   Install the C SDK, connect a Wuji Glove, and select a named SDK user.
+ *   Install the C SDK, connect a WUJI Glove, and select a named SDK user.
  *   Provide a readable hand URDF file; the default SDK user cannot set one.
  * Usage:
  *   Build with CMake as described in ../README.md, selecting 10_set_hand_model_path.
@@ -121,7 +121,7 @@ int main(int argc, char **argv) {
         goto cleanup;
     }
     if (device_type != WUJI_DEVICE_TYPE_WUJI_GLOVE) {
-        fprintf(stderr, "Error: expected Wuji Glove, got device type %d\n", (int)device_type);
+        fprintf(stderr, "Error: expected WUJI Glove, got device type %d\n", (int)device_type);
         result = 1;
         goto cleanup;
     }

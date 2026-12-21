@@ -3,7 +3,7 @@
 Purpose:
     Synchronize the glove clock with the host clock.
 Prerequisites:
-    Install wuji-sdk and connect a reachable Wuji Glove.
+    Install wuji-sdk and connect a reachable WUJI Glove.
 Usage:
     python 11_time_sync.py
     python 11_time_sync.py --sn DEVICE_SN
@@ -42,7 +42,7 @@ def main():
         device = connect_device(manager, args.sn)
         operation = "check device type"
         if not isinstance(device, WujiGlove):
-            raise RuntimeError(f"expected Wuji Glove, got {type(device).__name__}")
+            raise RuntimeError(f"expected WUJI Glove, got {type(device).__name__}")
         operation = "read serial number"
         print(f"Connected: {device.serial_number}")
         operation = "synchronize device time"
